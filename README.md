@@ -1,26 +1,90 @@
-# Stopwatch & Timer (React + Vite)
+# Tick Tock Clock
 
-A small responsive app with a Stopwatch and a Timer built with React and Vite.
+A minimal stopwatch and countdown timer built with React and Vite.
 
-## Run locally
+The app includes two modes:
 
-Install dependencies and start the dev server:
+- `Stopwatch` for tracking elapsed time
+- `Timer` for setting a custom countdown
+
+It uses a soft vintage-inspired UI with a clean, centered layout and a stable container size when switching between modes.
+
+## Features
+
+- Stopwatch with `Start`, `Pause`, and `Reset`
+- Timer with `Hours`, `Min`, and `Sec` inputs
+- Countdown controls with `Set`, `Start`, `Pause`, `Reset`, and `Clear`
+- Shared container layout that does not jump in size between modes
+- Responsive styling for desktop, tablet, and mobile
+
+## Tech Stack
+
+- `React 18`
+- `Vite 5`
+- Plain `CSS`
+
+## Getting Started
+
+1. Install dependencies:
 
 ```bash
 npm install
+```
+
+2. Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open the URL shown by Vite (usually http://localhost:5173).
+3. Open the local URL shown by Vite, usually:
 
-Features:
+```bash
+http://localhost:5173
+```
 
-- Stopwatch with Start / Pause / Reset
-- Timer with custom minutes/seconds input, Start / Pause / Reset / Clear
-- Responsive UI with CSS
+## Available Scripts
 
-Files of interest:
+- `npm run dev` starts the local development server
+- `npm run build` creates a production build
+- `npm run preview` previews the production build locally
 
-- src/components/Stopwatch.jsx
-- src/components/Timer.jsx
-- src/styles.css
+## Project Structure
+
+```text
+src/
+  App.jsx
+  main.jsx
+  styles.css
+  components/
+    Stopwatch.jsx
+    Timer.jsx
+```
+
+## Main Files
+
+- `src/App.jsx`
+  Handles mode switching between stopwatch and timer.
+
+- `src/components/Stopwatch.jsx`
+  Contains stopwatch logic and controls.
+
+- `src/components/Timer.jsx`
+  Contains countdown timer logic, inputs, progress bar, and controls.
+
+- `src/styles.css`
+  Defines the full visual design, layout, responsive behavior, and theme colors.
+
+## UI Notes
+
+- Wide centered container for better balance on larger screens
+- Minimal visual hierarchy with soft panels and muted accent colors
+- Fixed content area on larger screens to avoid layout shift while switching modes
+
+## Build Status
+
+The project builds successfully with:
+
+```bash
+npm run build
+```

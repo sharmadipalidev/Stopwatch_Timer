@@ -1,0 +1,336 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap");
+
+:root {
+  --bg-mist: #d9dfd6;
+  --bg-mist-deep: #b7c5bb;
+  --panel: #f4efe3;
+  --panel-soft: rgba(255, 252, 245, 0.58);
+  --text-main: #33443f;
+  --text-soft: #6b7c76;
+  --accent: #6f8f87;
+  --accent-strong: #4f6862;
+  --accent-shadow: rgba(79, 104, 98, 0.2);
+  --frame: rgba(255, 255, 255, 0.72);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Manrope,
+    system-ui,
+    sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.8), transparent 28%),
+    linear-gradient(rgba(126, 145, 136, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(126, 145, 136, 0.06) 1px, transparent 1px),
+    linear-gradient(135deg, #eef1ea 0%, var(--bg-mist) 50%, var(--bg-mist-deep) 100%);
+  background-size:
+    auto,
+    48px 48px,
+    48px 48px,
+    auto;
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+}
+
+.outer-frame {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  justify-content: center;
+}
+
+.card.large {
+  width: min(100%, 760px);
+  background:
+    linear-gradient(rgba(143, 154, 147, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 154, 147, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, #faf6ee 0%, var(--panel) 100%);
+  background-size: 44px 44px, 44px 44px, auto;
+  border: 1px solid var(--frame);
+  border-radius: 28px;
+  box-shadow: 0 24px 55px rgba(74, 91, 84, 0.12);
+  padding: 32px 40px 36px;
+  position: relative;
+  backdrop-filter: blur(6px);
+}
+
+.card.large::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.title-block {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.title-block h1 {
+  margin: 0;
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  font-size: clamp(2.7rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.toolbar {
+  margin-bottom: 18px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.tab,
+.btn {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(111, 143, 135, 0.88);
+  color: #f7fbf8;
+  padding: 13px 18px;
+  cursor: pointer;
+  font-weight: 800;
+  border-radius: 16px;
+  box-shadow: 0 10px 22px var(--accent-shadow);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.tab:hover,
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 0 14px 26px rgba(79, 104, 98, 0.24);
+}
+
+.tab.active,
+.btn.primary,
+.btn.warning,
+.btn.danger {
+  background: var(--accent-strong);
+}
+
+.tab:active,
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 6px 14px rgba(79, 104, 98, 0.18);
+}
+
+.mode-copy {
+  margin: 10px 4px 0;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.content-shell {
+  background: var(--panel-soft);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 24px;
+  padding: 22px 24px 18px;
+  min-height: 360px;
+}
+
+.content {
+  padding: 0;
+  height: 100%;
+}
+
+.stopwatch,
+.timer {
+  width: 100%;
+  min-height: 100%;
+}
+
+.stopwatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.display {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 252, 246, 0.72);
+  border-radius: 20px;
+  box-shadow: none;
+  text-align: center;
+  padding: 22px 18px;
+  margin: 0 auto 20px;
+  color: var(--text-main);
+  font-size: clamp(2.15rem, 7vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.timer-display {
+  font-size: clamp(1.9rem, 6.5vw, 3rem);
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 3px 3px 0 rgba(78, 84, 66, 0.08);
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-soft);
+}
+
+.inputs input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
+  background: rgba(255, 252, 246, 0.8);
+  color: var(--text-main);
+  text-align: center;
+  font-weight: 800;
+  box-shadow: none;
+}
+
+.timer .controls {
+  margin-top: 2px;
+}
+
+.timer .btn,
+.stopwatch .btn {
+  min-width: 140px;
+}
+
+.progress {
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(219, 228, 224, 0.7);
+  box-shadow: none;
+  margin: 0 0 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-strong) 100%);
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(111, 143, 135, 0.45);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .card.large {
+    width: min(100%, 100%);
+    padding: 24px 20px 28px;
+  }
+
+  .inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .controls {
+    justify-content: stretch;
+  }
+
+  .controls .btn,
+  .timer .btn,
+  .stopwatch .btn {
+    flex: 1 1 180px;
+  }
+
+  .content-shell {
+    padding: 18px 16px 16px;
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 520px) {
+  .display {
+    letter-spacing: 0.04em;
+  }
+
+  .content-shell {
+    padding: 14px;
+    min-height: auto;
+  }
+
+  .tabs {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .inputs {
+    grid-template-columns: 1fr;
+  }
+}
