@@ -75,7 +75,6 @@ input {
   box-shadow: 0 24px 55px rgba(74, 91, 84, 0.12);
   padding: 32px 40px 36px;
   position: relative;
-  backdrop-filter: blur(6px);
 }
 
 .card.large::before {
